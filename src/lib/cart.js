@@ -1,5 +1,3 @@
-import { products } from '../data/products.js';
-
 export function readCart(){
   try{
     const saved = JSON.parse(localStorage.getItem('carrito') || '[]');
@@ -8,7 +6,7 @@ export function readCart(){
     }
 
     return saved.reduce((cart, item) => {
-      if (!products.some(product => product.id === item?.id)){
+      if (!Number.isInteger(item?.id) || item.id < 1){
         return cart;
       }
 
@@ -26,7 +24,7 @@ export function readCart(){
   }
 }
 
-export function addItem(cart, id){
+export function addItem(cart, id, products){
   if (!products.some(product => product.id === id)){
     return cart;
   }
@@ -49,7 +47,7 @@ export function removeItem(cart, id){
   return cart.map(item => item.id === id ? { ...item, quantity: item.quantity - 1 } : item);
 }
 
-export function cartTotal(cart){
+export function cartTotal(cart, products){
   return cart.reduce((total, item) => {
     const product = products.find(product => product.id === item.id);
     return total + (product ? product.price * item.quantity : 0);

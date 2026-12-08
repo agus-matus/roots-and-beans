@@ -1,17 +1,16 @@
 import { useState } from 'react';
+import { Button, Form } from 'react-bootstrap';
 import { validateContact } from '../lib/validation.js';
 
-const emptyForm = { name: '', email: '', message: '' };
+const emptyForm = { name: '', subject: '', message: '' };
 
 export default function ContactForm(){
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
-  const [submitted, setSubmitted] = useState(false);
 
   function handleChange(event){
     const { name, value } = event.target;
     setForm(current => ({ ...current, [name]: value }));
-    setSubmitted(false);
   }
 
   function handleSubmit(event){
@@ -21,37 +20,29 @@ export default function ContactForm(){
     if (Object.keys(nextErrors).length > 0){
       return;
     }
-    try{
-      localStorage.setItem('ultimoMensaje', JSON.stringify(form));
-    } catch{
-      setErrors({ form: 'No se pudo guardar el mensaje. Inténtalo de nuevo.' });
-      return;
-    }
-
-    setSubmitted(true);
-    setForm(emptyForm);
+    const subject = encodeURIComponent(form.subject.trim());
+    const body = encodeURIComponent(`Nombre: ${form.name.trim()}\n\n${form.message.trim()}`);
+    window.open(`mailto:ma.toledod@duocuc.cl?subject=${subject}&body=${body}`, '_self');
   }
 
   return (
-    <form className="contact-form bg-white border rounded-2 p-4" noValidate onSubmit={handleSubmit}>
+    <Form className="contact-form bg-white border rounded-2 p-4" noValidate onSubmit={handleSubmit}>
       <div className="mb-3">
-        <label className="form-label" htmlFor="name">Nombre</label>
-        <input className="form-control" id="name" name="name" type="text" autoComplete="name" value={form.name} onChange={handleChange} aria-invalid={Boolean(errors.name)} />
+        <Form.Label htmlFor="name">Nombre</Form.Label>
+        <Form.Control id="name" name="name" type="text" autoComplete="name" maxLength={100} value={form.name} onChange={handleChange} aria-invalid={Boolean(errors.name)} />
         {errors.name && <p className="error mt-1">{errors.name}</p>}
       </div>
       <div className="mb-3">
-        <label className="form-label" htmlFor="email">Correo electrónico</label>
-        <input className="form-control" id="email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} aria-invalid={Boolean(errors.email)} />
-        {errors.email && <p className="error mt-1">{errors.email}</p>}
+        <Form.Label htmlFor="subject">Asunto</Form.Label>
+        <Form.Control id="subject" name="subject" type="text" maxLength={100} value={form.subject} onChange={handleChange} aria-invalid={Boolean(errors.subject)} />
+        {errors.subject && <p className="error mt-1">{errors.subject}</p>}
       </div>
       <div className="mb-3">
-        <label className="form-label" htmlFor="message">Mensaje</label>
-        <textarea className="form-control" id="message" name="message" rows="4" value={form.message} onChange={handleChange} aria-invalid={Boolean(errors.message)} />
+        <Form.Label htmlFor="message">Mensaje</Form.Label>
+        <Form.Control as="textarea" id="message" name="message" rows={4} maxLength={500} value={form.message} onChange={handleChange} aria-invalid={Boolean(errors.message)} />
         {errors.message && <p className="error mt-1">{errors.message}</p>}
       </div>
-      <button className="btn btn-coffee" type="submit">Enviar mensaje</button>
-      {errors.form && <p className="error mt-3 mb-0" role="alert">{errors.form}</p>}
-      {submitted && <p className="success mt-3 mb-0" role="status">Mensaje registrado correctamente.</p>}
-    </form>
+      <Button variant="coffee" type="submit">Enviar</Button>
+    </Form>
   );
 }

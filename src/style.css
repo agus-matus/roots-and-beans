@@ -13,6 +13,8 @@ body{
 .brand{
   font-size: 1.45rem;
   font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .nav-button{
@@ -21,6 +23,7 @@ body{
   border-radius: 4px;
   background: transparent;
   color: #e8dcd5;
+  text-decoration: none;
 }
 
 .nav-button:hover,
@@ -70,13 +73,18 @@ h1{
   max-width: 560px;
 }
 
+.cart-product{
+  min-width: 0;
+}
+
+.cart-amount{
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .error{
   color: #b42318;
   font-size: .875rem;
-}
-
-.success{
-  color: #167347;
 }
 
 .site-footer{

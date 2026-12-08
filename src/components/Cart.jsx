@@ -1,5 +1,6 @@
-import { formatPrice } from '../data/products.js';
+import { Button } from 'react-bootstrap';
 import { cartTotal } from '../lib/cart.js';
+import { formatPrice } from '../lib/format.js';
 
 export default function Cart({ cart, products, onRemove }){
   if (cart.length === 0){
@@ -15,21 +16,21 @@ export default function Cart({ cart, products, onRemove }){
         }
 
         return (
-          <div className="border-bottom py-3 d-flex flex-wrap align-items-center justify-content-between gap-3" key={item.id}>
-            <div>
-              <strong>{product.name}</strong>
-              <div className="d-flex flex-wrap gap-3 text-muted small">
-                <span>Cantidad: {item.quantity}</span>
-                <span>{formatPrice(product.price * item.quantity)}</span>
-              </div>
+          <div className="border-bottom py-3 d-flex align-items-start justify-content-between gap-3" key={item.id}>
+            <div className="cart-product flex-grow-1">
+              <div className="fw-medium text-break">{product.name}</div>
+              <div className="text-muted small mt-1">{item.quantity} {item.quantity === 1 ? 'unidad' : 'unidades'}</div>
             </div>
-            <button className="btn btn-outline-secondary btn-sm" type="button" onClick={() => onRemove(item.id)} aria-label={`Quitar una unidad de ${product.name}`}>
-              Quitar
-            </button>
+            <div className="text-end flex-shrink-0">
+              <div className="cart-amount fw-medium mb-1">{formatPrice(product.price * item.quantity)}</div>
+              <Button variant="outline-secondary" size="sm" type="button" onClick={() => onRemove(item.id)} aria-label={`Quitar una unidad de ${product.name}`}>
+                Quitar
+              </Button>
+            </div>
           </div>
         );
       })}
-      <p className="fw-semibold text-end mt-3">Total: {formatPrice(cartTotal(cart))}</p>
+      <p className="fw-medium text-end mt-3">Total: <span className="cart-amount">{formatPrice(cartTotal(cart, products))}</span></p>
     </div>
   );
 }
