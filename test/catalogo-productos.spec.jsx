@@ -1,4 +1,5 @@
 import { addItem, removeItem, cartTotal } from '../src/lib/cart.js';
+import { formatPrice } from '../src/lib/format.js';
 
 const products = [
   { id: 1, name: 'Te Chai', price: 8000 },
@@ -9,12 +10,10 @@ const products = [
   { id: 6, name: 'Cafe Robusta', price: 18000 }
 ];
 
-const formatPriceCLP = (amount) => '$' + amount.toLocaleString('es-CL');
-
 describe('Roots & Beans - Catalogo de cafe y te y carrito', () => {
   test('1. formatea correctamente los precios del catalogo en formato CLP', () => {
-    expect(formatPriceCLP(8000)).toBe('$8.000');
-    expect(formatPriceCLP(15000)).toBe('$15.000');
+    expect(formatPrice(8000)).toBe('$8.000');
+    expect(formatPrice(15000)).toBe('$15.000');
   });
 
   test('2. agrega un producto valido de cafe o te a un carrito vacio', () => {
@@ -35,7 +34,7 @@ describe('Roots & Beans - Catalogo de cafe y te y carrito', () => {
     expect(removeItem([{ id: 5, quantity: 3 }], 5)).toEqual([{ id: 5, quantity: 2 }]);
   });
 
-  test('6. elimina el producto del carrito cuando su cantidad llega a 1 al quitar', () => {
+  test('6. elimina el producto del carrito al quitar su ultima unidad', () => {
     expect(removeItem([{ id: 3, quantity: 1 }], 3)).toEqual([]);
   });
 
